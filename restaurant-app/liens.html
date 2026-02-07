@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Liens - Smoothtime Chez BABA</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            text-align: center;
+            padding: 50px;
+            background: #f4f4f4;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 0 auto 20px;
+        }
+
+        h1 {
+            color: #ff6b35;
+        }
+
+        a {
+            display: block;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .client-btn {
+            background: #ff6b35;
+            color: white;
+        }
+
+        .admin-btn {
+            background: #2d3436;
+            color: white;
+        }
+
+        .note {
+            color: #666;
+            font-size: 0.9em;
+            margin-top: 20px;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body>
+    <img src="logo.png" alt="MNDT" style="height: 80px; margin-bottom: 20px;">
+    <h1>Smoothtime Chez BABA</h1>
+
+    <div class="card">
+        <h2>📱 Pour les Clients (Menu)</h2>
+        <p>C'est le lien à envoyer à vos clients pour qu'ils commandent.</p>
+        <!-- Une fois sur Netlify, ce lien sera https://votre-site.netlify.app/ -->
+        <a href="index.html" class="client-btn">Ouvrir le Menu Client</a>
+    </div>
+
+    <div class="card">
+        <h2>👨‍🍳 Pour le Chef (Dashboard)</h2>
+        <p>C'est le lien pour gérer les plats et voir les commandes.</p>
+        <!-- Une fois sur Netlify, ce lien sera https://votre-site.netlify.app/admin.html -->
+        <a href="admin.html" class="admin-btn">Ouvrir le Dashboard</a>
+    </div>
+
+    <div class="note">
+        <strong>Note Importante :</strong><br>
+        Une fois votre site en ligne (sur Netlify), vos vrais liens ressembleront à :<br>
+        1. Clients : <code>https://NOM-DU-SITE.netlify.app</code><br>
+        2. Chef : <code>https://NOM-DU-SITE.netlify.app/admin.html</code>
+    </div>
+</body>
+
+</html>

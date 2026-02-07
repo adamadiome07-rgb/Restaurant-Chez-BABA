@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Smoothtime Chez BABA</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ff6b35">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Ionicons -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+
+<body>
+
+    <!-- App Container -->
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <img src="logo.png" alt="MNDT" class="logo-img">
+                <div style="display: flex; flex-direction: column; line-height: 1; align-items: center; margin: 0 5px;">
+                    <span>Smoothtime</span>
+                    <span style="font-size: 0.8rem; font-weight: 400;">Chez BABA</span>
+                </div>
+                <img src="logo.png" alt="MNDT" class="logo-img">
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" onclick="toggleCart()">
+                    <ion-icon name="bag-handle-outline"></ion-icon>
+                    <span id="cart-badge" class="badge hidden">0</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h1>Découvrez nos saveurs uniques</h1>
+                <p>Commandez vos plats préférés directement depuis l'application.</p>
+                <div class="search-bar">
+                    <ion-icon name="search-outline"></ion-icon>
+                    <input type="text" id="search-input" placeholder="Rechercher un plat...">
+                </div>
+            </section>
+
+            <!-- Categories -->
+            <section class="categories-scroll">
+                <div class="categories-container" id="categories-container">
+                    <!-- Categories injected by JS -->
+                </div>
+            </section>
+
+            <!-- Menu Grid -->
+            <section class="menu-section">
+                <h2 id="current-category-title">Populaires</h2>
+                <div class="menu-grid" id="menu-grid">
+                    <!-- Menu items injected by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <a href="#" class="nav-item active" onclick="navigate('home')">
+                <ion-icon name="home-outline"></ion-icon>
+                <span>Accueil</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigate('menu')">
+                <ion-icon name="book-outline"></ion-icon>
+                <span>Menu</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigate('orders')">
+                <ion-icon name="receipt-outline"></ion-icon>
+                <span>Suivi</span>
+            </a>
+            <a href="#" class="nav-item" onclick="navigate('profile')">
+                <ion-icon name="person-outline"></ion-icon>
+                <span>Profil</span>
+            </a>
+        </nav>
+
+        <!-- Cart Modal/Overlay -->
+        <div id="cart-overlay" class="cart-overlay hidden">
+            <div class="cart-content">
+                <div class="cart-header">
+                    <h2>Votre Panier</h2>
+                    <button class="close-btn" onclick="toggleCart()">
+                        <ion-icon name="close-outline"></ion-icon>
+                    </button>
+                </div>
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items injected by JS -->
+                    <div class="empty-cart-msg">Votre panier est vide</div>
+                </div>
+                <div class="cart-footer">
+                    <div id="location-box" style="margin-bottom: 15px;">
+                        <button id="loc-btn" class="secondary-btn" onclick="getUserLocation()"
+                            style="width: 100%; padding: 10px; background: #eee; border: none; border-radius: 8px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer;">
+                            <ion-icon name="location-outline"></ion-icon>
+                            <span>Ajouter ma position pour la livraison</span>
+                        </button>
+                        <div id="loc-status"
+                            style="font-size: 0.8rem; color: #2ecc71; text-align: center; margin-top: 5px; display: none;">
+                            Position ajoutée avec succès !
+                        </div>
+                    </div>
+                    <div class="cart-total">
+                        <span>Total</span>
+                        <span id="cart-total-price">0.00 €</span>
+                    </div>
+                    <button class="checkout-btn" onclick="checkout()">Commander</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Order Success Modal -->
+        <div id="order-success" class="modal hidden">
+            <div class="modal-content success-modal">
+                <ion-icon name="checkmark-circle" class="success-icon"></ion-icon>
+                <h2>Commande Reçue !</h2>
+                <p>Votre commande a été envoyée en cuisine.</p>
+                <button class="primary-btn" onclick="closeSuccessModal()">Retour à l'accueil</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Supabase JS Library -->
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script src="db.js"></script>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>

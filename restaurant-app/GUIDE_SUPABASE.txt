@@ -1,0 +1,29 @@
+=== GUIDE SUPABASE (3 MINUTES) ===
+
+1. Créez votre compte sur la page qui vient de s'ouvrir (ou allez sur supabase.com).
+2. Cliquez sur "New Project".
+3. Donnez un nom (ex: BabaResto) et un mot de passe.
+4. Attendez que la base de données soit prête (ça tourne quelques secondes).
+
+=== UNE FOIS PRÊT ===
+
+5. Allez dans les réglages (Settings) > API.
+6. Copiez l'URL du projet (Project URL).
+7. Copiez la clé publique (anon key).
+
+8. Ouvrez le fichier "db.js" dans ce dossier.
+9. Collez vos clés à la ligne 6 et 7.
+
+=== DERNIÈRE ÉTAPE ===
+
+10. Allez dans "Table Editor" (icône de tableau à gauche).
+11. Cliquez "New Table".
+12. Nom : "menu".
+13. Ajoutez une colonne :
+    - Nom : json_content
+    - Type : json
+    - Cliquez "Save".
+
+BRAVO ! C'est fini. Votre application est connectée au Cloud.
+
+Tourisme@2024@

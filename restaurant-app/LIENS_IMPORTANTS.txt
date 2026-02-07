@@ -1,0 +1,9 @@
+=== VOS LIENS (Une fois le site en ligne) ===
+
+1. LIEN CLIENTS (Pour commander) :
+   https://VOTRE-SITE-NETLIFY.app/
+
+2. LIEN DASHBOARD (Pour le Chef) :
+   https://VOTRE-SITE-NETLIFY.app/admin.html
+
+(Remplacez "VOTRE-SITE-NETLIFY" par le lien que Netlify vous a donné)

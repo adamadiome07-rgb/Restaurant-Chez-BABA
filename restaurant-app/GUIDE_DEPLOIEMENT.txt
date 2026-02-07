@@ -1,0 +1,113 @@
+═══════════════════════════════════════════════════════════════
+    GUIDE COMPLET - METTRE VOTRE RESTAURANT EN LIGNE
+═══════════════════════════════════════════════════════════════
+
+🚀 MÉTHODE 1 : NETLIFY DROP (LA PLUS SIMPLE - 2 MINUTES)
+─────────────────────────────────────────────────────────────
+
+1. Ouvrez ce lien dans Google Chrome :
+   https://app.netlify.com/drop
+
+2. Vous verrez une grande zone grise
+
+3. Ouvrez votre dossier :
+   C:\Users\hp\Documents\restaurant-app
+
+4. GLISSEZ tout le dossier "restaurant-app" dans la zone grise
+
+5. Attendez 30 secondes
+
+6. Netlify vous donnera un lien comme :
+   https://nom-aleatoire-123.netlify.app
+
+7. Votre Dashboard sera :
+   https://nom-aleatoire-123.netlify.app/dashboard.html
+   Mot de passe : baba2024
+
+
+═══════════════════════════════════════════════════════════════
+🔄 MÉTHODE 2 : GITHUB + RENDER (SI NETLIFY NE MARCHE PAS)
+═══════════════════════════════════════════════════════════════
+
+ÉTAPE 1 : Créer un compte GitHub
+─────────────────────────────────
+1. Allez sur : https://github.com/signup
+2. Entrez VOTRE email
+3. Créez un mot de passe
+4. Choisissez un nom d'utilisateur
+5. Vérifiez votre email
+6. Cliquez sur le lien de confirmation
+
+
+ÉTAPE 2 : Créer un projet
+──────────────────────────
+1. Cliquez sur le bouton vert "New" (en haut à gauche)
+2. Repository name : restaurant-app
+3. Cochez "Public"
+4. Cliquez "Create repository"
+
+
+ÉTAPE 3 : Uploader vos fichiers
+────────────────────────────────
+1. Sur la page qui s'affiche, cherchez le lien :
+   "uploading an existing file"
+2. Cliquez dessus
+3. Ouvrez C:\Users\hp\Documents\restaurant-app
+4. Sélectionnez TOUS les fichiers (Ctrl + A)
+5. Glissez-les dans la zone GitHub
+6. Cliquez "Commit changes" en bas
+
+
+ÉTAPE 4 : Connecter à Render
+─────────────────────────────
+1. Allez sur : https://dashboard.render.com
+2. Créez un compte (avec Google ou Email)
+3. Cliquez "New +" → "Static Site"
+4. Cliquez "Connect GitHub"
+5. Autorisez Render
+6. Sélectionnez "restaurant-app"
+7. Name : baba-restaurant
+8. Publish Directory : .
+9. Cliquez "Create Static Site"
+10. Attendez 2 minutes
+
+
+VOTRE LIEN SERA :
+https://baba-restaurant.onrender.com/dashboard.html
+
+
+═══════════════════════════════════════════════════════════════
+📱 VOS LIENS FINAUX
+═══════════════════════════════════════════════════════════════
+
+Pour VOS CLIENTS :
+https://[votre-site]/
+
+Pour VOUS (Dashboard) :
+https://[votre-site]/dashboard.html
+Mot de passe : baba2024
+
+
+═══════════════════════════════════════════════════════════════
+💡 BESOIN D'AIDE ?
+═══════════════════════════════════════════════════════════════
+
+Si vous êtes bloqué à une étape, notez :
+- À quelle étape vous êtes bloqué
+- Le message d'erreur que vous voyez
+- Une capture d'écran si possible
+
+Et contactez votre développeur ou moi pour assistance.
+
+
+═══════════════════════════════════════════════════════════════
+✅ CHECKLIST
+═══════════════════════════════════════════════════════════════
+
+☐ J'ai déployé le site
+☐ Le lien fonctionne
+☐ Le dashboard fonctionne avec le mot de passe
+☐ Les commandes arrivent sur WhatsApp
+☐ Tout est prêt !
+
+═══════════════════════════════════════════════════════════════

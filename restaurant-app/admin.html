@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smoothtime Chez BABA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <script src="https://unpkg.com/@supabase/supabase-js@2"></script>
+    <script>
+        // 🔐 Protection : Vérifier l'authentification
+        if (sessionStorage.getItem('adminAuth') !== 'true') {
+            window.location.href = 'dashboard.html';
+        }
+    </script>
+    <style>
+        :root {
+            --primary: #ff6b35;
+            --secondary: #2d3436;
+            --accent: #4834d4;
+            --success: #2ecc71;
+            --warning: #f1c40f;
+            --danger: #e74c3c;
+            --bg-body: #f0f2f5;
+            --bg-card: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --sidebar-width: 260px;
+            --br-lg: 16px;
+            --br-md: 12px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-body);
+            color: var(--text-main);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: var(--secondary);
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+        }
+
+        .sidebar-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 40px;
+            padding: 0 10px;
+        }
+
+        .sidebar-logo img {
+            height: 40px;
+        }
+
+        .sidebar-logo span {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            border-radius: var(--br-md);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .nav-item ion-icon {
+            font-size: 1.4rem;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+        }
+
+        .nav-item.active {
+            border-left: 4px solid var(--primary);
+        }
+
+        .sidebar-footer {
+            margin-top: auto;
+            padding: 20px 0;
+        }
+
+        /* Main Content Styles */
+        .main-content {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding: 40px;
+        }
+
+        header.top-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+        }
+
+        /* Dashboard Overview Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            padding: 25px;
+            border-radius: var(--br-lg);
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--br-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+
+        .stat-info p {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-icon.blue {
+            background: rgba(72, 52, 212, 0.1);
+            color: var(--accent);
+        }
+
+        .stat-icon.orange {
+            background: rgba(255, 107, 53, 0.1);
+            color: var(--primary);
+        }
+
+        .stat-icon.green {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+        }
+
+        /* Content Sections */
+        .section-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .section-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Tables & Lists */
+        .card-container {
+            background: var(--bg-card);
+            border-radius: var(--br-lg);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .card-header {
+            padding: 20px 25px;
+            border-bottom: 1px solid #f0f0f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 15px 25px;
+            background: #fafafa;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        td {
+            padding: 15px 25px;
+            border-bottom: 1px solid #f7f7f7;
+            font-size: 0.95rem;
+        }
+
+        .status-badge {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: rgba(241, 196, 15, 0.1);
+            color: var(--warning);
+        }
+
+        .status-completed {
+            background: rgba(46, 204, 113, 0.1);
+            color: var(--success);
+        }
+
+        .status-cancelled {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        /* Menu Items Management */
+        .menu-grid-admin {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .admin-item-card {
+            border: 1px solid #eee;
+            border-radius: var(--br-md);
+            padding: 15px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .admin-item-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--br-md);
+            object-fit: cover;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .btn {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-outline {
+            border: 1px solid #ddd;
+            background: transparent;
+        }
+
+        .btn-danger {
+            background: rgba(231, 76, 60, 0.1);
+            color: var(--danger);
+        }
+
+        .btn:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: var(--br-lg);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Responsive Improvements */
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 70px;
+                padding: 20px 10px;
+            }
+
+            .sidebar-logo span,
+            .nav-item span {
+                display: none;
+            }
+
+            .main-content {
+                margin-left: 70px;
+                padding: 20px;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="logo.png" alt="Logo">
+            <span>BABA ADMIN</span>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item active" onclick="switchSection('dashboard')">
+                <ion-icon name="grid-outline"></ion-icon>
+                <span>Dashboard</span>
+            </li>
+            <li class="nav-item" onclick="switchSection('orders')">
+                <ion-icon name="receipt-outline"></ion-icon>
+                <span>Commandes</span>
+            </li>
+            <li class="nav-item" onclick="switchSection('menu')">
+                <ion-icon name="restaurant-outline"></ion-icon>
+                <span>Gestion Menu</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <a href="index.html" class="nav-item">
+                <ion-icon name="arrow-back-outline"></ion-icon>
+                <span>Voir le site</span>
+            </a>
+            <a href="#" class="nav-item" onclick="logout()" style="color: #e74c3c;">
+                <ion-icon name="log-out-outline"></ion-icon>
+                <span>Déconnexion</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <header class="top-header">
+            <h1 id="section-title">Dashboard Overview</h1>
+            <div class="user-profile">
+                <span>Chef Baba</span>
+                <div class="user-avatar">B</div>
+            </div>
+        </header>
+
+        <!-- DASHBOARD SECTION -->
+        <section id="section-dashboard" class="section-container active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <ion-icon name="cart-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Total Commandes</h3>
+                        <p id="stat-total-orders">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <ion-icon name="cash-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Revenu Total</h3>
+                        <p id="stat-total-revenue">0 FCFA</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <ion-icon name="restaurant-outline"></ion-icon>
+                    </div>
+                    <div class="stat-info">
+                        <h3>Plats Actifs</h3>
+                        <p id="stat-total-items">0</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-container">
+                <div class="card-header">
+                    <h2>Commandes Récentes</h2>
+                    <button class="btn btn-outline" onclick="switchSection('orders')">Voir tout</button>
+                </div>
+                <table id="recent-orders-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th>Détails</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dashboard-orders-list">
+                        <!-- Orders will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ORDERS SECTION -->
+        <section id="section-orders" class="section-container">
+            <div class="card-container">
+                <div class="card-header">
+                    <h2>Historique des Commandes</h2>
+                </div>
+                <table id="full-orders-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Date</th>
+                            <th>Total</th>
+                            <th>Statut</th>
+                            <th>Lieu</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="full-orders-list">
+                        <!-- Full history injected here -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- MENU MANAGEMENT SECTION -->
+        <section id="section-menu" class="section-container">
+            <div class="card-container">
+                <div class="card-header">
+                    <h2>Gestion des Plats</h2>
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-outline" onclick="syncToCloud()">☁️ Sync Cloud</button>
+                        <button class="btn btn-primary" onclick="openModal()">+ Nouveau Plat</button>
+                    </div>
+                </div>
+                <div id="admin-list" class="menu-grid-admin">
+                    <!-- Menu items injected here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL FOR ADD/EDIT ITEM -->
+    <div id="edit-modal" class="modal">
+        <div class="modal-content">
+            <h2 id="modal-title" style="margin-bottom: 25px;">Ajouter un Plat</h2>
+            <div class="form-group">
+                <label>Nom du plat</label>
+                <input type="text" id="edit-name" placeholder="Ex: Thiéboudienne">
+            </div>
+            <div class="form-group">
+                <label>Description</label>
+                <textarea id="edit-desc" rows="3" placeholder="Description du plat..."></textarea>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                <div class="form-group">
+                    <label>Prix (FCFA)</label>
+                    <input type="number" id="edit-price">
+                </div>
+                <div class="form-group">
+                    <label>Catégorie</label>
+                    <select id="edit-category">
+                        <!-- Categories injected from data.js -->
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label>Lien de l'image (URL Unsplash ou autre)</label>
+                <input type="text" id="edit-image">
+            </div>
+            <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 20px;">
+                <button onclick="closeModal()" class="btn btn-outline">Annuler</button>
+                <button onclick="saveItem()" class="btn btn-primary">Enregistrer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="data.js"></script>
+    <script src="db.js"></script>
+    <script src="admin.js"></script>
+</body>
+
+</html>
